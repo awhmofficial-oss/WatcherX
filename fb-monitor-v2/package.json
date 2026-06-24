@@ -1,0 +1,23 @@
+{
+  "name": "groups-watcher",
+  "version": "2.0.0",
+  "description": "Auto-scan FB groups & forward keyword-matching posts to Discord via webhook.",
+  "private": true,
+  "scripts": {
+    "lint": "eslint src/",
+    "format": "prettier --write \"src/**/*.{js,json,css,html}\"",
+    "dev": "web-ext run -s src/ --devtools --browser-console",
+    "build": "web-ext build -s src/ -a dist/ --overwrite-dest",
+    "clean": "rimraf dist/",
+    "package": "powershell -ExecutionPolicy Bypass -File scripts/build.ps1"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "rimraf": "^5.0.0",
+    "web-ext": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

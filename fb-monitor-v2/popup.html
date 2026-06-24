@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB Group Monitor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0d0d;
+      --bg2:       #141414;
+      --bg3:       #1a1a1a;
+      --bg4:       #202020;
+      --border:    #252525;
+      --border2:   #2e2e2e;
+      --text:      #e2e2e2;
+      --text2:     #999;
+      --text3:     #555;
+      --blue:      #4a90e2;
+      --blue-dim:  #1a3055;
+      --green:     #4abe6e;
+      --green-dim: #183326;
+      --red:       #e25555;
+      --red-dim:   #3a1515;
+      --purple:    #a87de8;
+      --purple-dim:#2a1a42;
+      --yellow:    #e2b94a;
+    }
+
+    body {
+      width: 450px;
+      min-height: 540px;
+      max-height: 600px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      padding: 11px 14px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; }
+    .header-icon { font-size: 18px; }
+    .header-title { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.2px; }
+    .header-title span { color: var(--blue); }
+    .header-right { display: flex; align-items: center; gap: 6px; }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+    .status-dot.off { background: var(--text3); box-shadow: none; }
+    .new-badge {
+      background: var(--red);
+      color: #fff;
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tab {
+      flex: 1;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.18s;
+      border-bottom: 2px solid transparent;
+      user-select: none;
+    }
+    .tab:hover { color: var(--text2); }
+    .tab.active { color: var(--blue); border-bottom-color: var(--blue); background: #0f1a2a; }
+    .tab-icon { font-size: 14px; display: block; margin-bottom: 1px; }
+
+    /* ── CONTENT ── */
+    .tab-content { display: none; flex-direction: column; overflow: hidden; flex: 1; }
+    .tab-content.active { display: flex; }
+
+    /* scrollable area */
+    .scroll-area {
+      overflow-y: auto;
+      flex: 1;
+    }
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-track { background: transparent; }
+    .scroll-area::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+
+    /* ── TOOLBAR ── */
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .select-filter {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      padding: 6px 8px;
+      color: var(--text2);
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+      max-width: 130px;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--text3); color: var(--text); }
+    .btn-sm.danger { border-color: #4a1a1a; color: var(--red); }
+    .btn-sm.danger:hover { background: var(--red-dim); }
+
+    /* filter pills */
+    .filter-pills {
+      display: flex;
+      gap: 5px;
+      padding: 6px 10px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+
+    /* ── SELLER CARD ── */
+    .seller-card {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+      position: relative;
+    }
+    .seller-card:hover { background: var(--bg3); }
+    .seller-card.contacted { opacity: 0.55; }
+
+    .s-row1 { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3px; }
+    .s-name { font-weight: 700; color: #fff; font-size: 13px; }
+    .s-time { color: var(--text3); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
+
+    .s-group {
+      color: var(--blue);
+      font-size: 11px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .s-msg {
+      color: var(--text2);
+      font-size: 11px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .s-keywords { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 7px; }
+    .kw-badge {
+      background: var(--green-dim);
+      border: 1px solid #2a5a36;
+      color: var(--green);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .s-actions { display: flex; gap: 5px; }
+    .btn-act {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+      transition: opacity 0.15s;
+    }
+    .btn-act:hover { opacity: 0.8; }
+    .btn-messenger { background: var(--blue-dim); border: 1px solid #2a5080; color: #70b8ff; }
+    .btn-post      { background: var(--green-dim); border: 1px solid #2a5a36; color: #6ddb7e; }
+    .btn-profile   { background: var(--purple-dim); border: 1px solid #3a2558; color: #c09af0; }
+    .btn-done      { background: var(--bg4); border: 1px solid var(--border2); color: var(--text3); }
+    .btn-done.checked { background: #182a18; border-color: #2a5a2a; color: var(--green); }
+
+    .contacted-label {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--green-dim);
+      border: 1px solid #2a5a36;
+      color: var(--green);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text3);
+    }
+    .empty-icon { font-size: 36px; margin-bottom: 10px; }
+    .empty p { font-size: 12px; line-height: 1.7; }
+
+    /* ── DASHBOARD ── */
+    .dashboard { padding: 12px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .stat-num.blue   { color: var(--blue); }
+    .stat-num.green  { color: var(--green); }
+    .stat-num.yellow { color: var(--yellow); }
+    .stat-num.red    { color: var(--red); }
+    .stat-label { color: var(--text3); font-size: 11px; }
+
+    .monitor-status {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .monitor-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+    .monitor-info { flex: 1; }
+    .monitor-info strong { color: #fff; font-size: 12px; }
+    .monitor-info p { color: var(--text3); font-size: 11px; margin-top: 1px; }
+
+    .tip-box {
+      background: #0f1a2a;
+      border: 1px solid #1a3050;
+      border-radius: 7px;
+      padding: 10px 12px;
+      color: #6a9fd8;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .tip-box strong { color: var(--blue); }
+
+    .btn-danger-full {
+      width: 100%;
+      padding: 9px;
+      border-radius: 7px;
+      border: 1px solid #4a1515;
+      background: var(--red-dim);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: opacity 0.15s;
+    }
+    .btn-danger-full:hover { opacity: 0.85; }
+
+    /* ── GROUPS ── */
+    .group-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .group-card:hover { background: var(--bg3); }
+    .group-info { flex: 1; min-width: 0; }
+    .group-name { font-weight: 700; color: var(--text); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .group-meta { color: var(--text3); font-size: 10px; margin-top: 2px; }
+    .group-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-open-group {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-open-group:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Toggle switch */
+    .toggle-wrap { position: relative; width: 34px; height: 18px; flex-shrink: 0; }
+    .toggle-wrap input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      position: absolute; inset: 0;
+      background: #333;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 13px; height: 13px;
+      background: #888;
+      border-radius: 50%;
+      top: 2.5px; left: 2.5px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .toggle-wrap input:checked + .toggle-track { background: #1a3a1a; }
+    .toggle-wrap input:checked + .toggle-track::after { transform: translateX(16px); background: var(--green); }
+
+    .group-add-area {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      display: flex;
+      gap: 6px;
+    }
+
+    .no-groups {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--text3);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* ── SETTINGS ── */
+    .settings-body { padding: 14px; }
+    .field-block { margin-bottom: 14px; }
+    .field-label { display: block; color: var(--text3); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+    .field-input {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field-input:focus { border-color: var(--blue); }
+    .field-hint { margin-top: 4px; color: var(--text3); font-size: 10px; line-height: 1.5; }
+    .field-hint a { color: var(--blue); text-decoration: none; }
+
+    /* keyword manager */
+    .kw-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .kw-row .field-input { flex: 1; margin: 0; }
+    .btn-add-kw {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid #2a5080;
+      background: var(--blue-dim);
+      color: #70b8ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-add-kw:hover { opacity: 0.85; }
+    .kw-cloud {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      min-height: 34px;
+      padding: 7px 8px;
+      background: #0d1117;
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+    }
+    .kw-chip {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--green-dim);
+      border: 1px solid #2a5a36;
+      color: #6ddb7e;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      animation: popIn 0.12s ease;
+    }
+    @keyframes popIn { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+    .kw-chip .remove {
+      cursor: pointer; color: #e74c3c; font-size: 14px; opacity: 0.6; line-height: 1;
+    }
+    .kw-chip .remove:hover { opacity: 1; }
+    .kw-foot { display: flex; justify-content: space-between; margin-top: 5px; }
+    .kw-count { color: var(--text3); font-size: 10px; }
+    .btn-reset { background: none; border: none; color: var(--text3); font-size: 10px; cursor: pointer; text-decoration: underline; }
+    .btn-reset:hover { color: var(--text2); }
+
+    .btn-save {
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: none;
+      background: linear-gradient(135deg, #1a3a7c, #2a5abf);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: opacity 0.15s;
+    }
+    .btn-save:hover { opacity: 0.9; }
+
+    /* alert */
+    .alert {
+      padding: 8px 11px; border-radius: 6px; font-size: 11px; margin-bottom: 10px; display: none;
+    }
+    .alert.ok  { background: var(--green-dim); border: 1px solid #2a5a36; color: var(--green); display: block; }
+    .alert.err { background: var(--red-dim);   border: 1px solid #5a2a2a; color: var(--red);   display: block; }
+
+    /* divider */
+    .divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+    /* test button */
+    .btn-test {
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: 1px solid #2a5080;
+      background: var(--blue-dim);
+      color: #70b8ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: opacity 0.15s;
+    }
+    .btn-test:hover { opacity: 0.85; }
+    .btn-test:disabled { opacity: 0.5; cursor: default; }
+
+    .test-result {
+      background: #0a1520;
+      border: 1px solid #1a3050;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+      color: var(--text2);
+    }
+    .test-result .ok   { color: var(--green); font-weight: 700; }
+    .test-result .warn { color: var(--yellow); font-weight: 700; }
+    .test-result .err  { color: var(--red); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="header-left">
+      <span class="header-icon">📡</span>
+      <div class="header-title">FB <span>Monitor</span> v2</div>
+    </div>
+    <div class="header-right">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="newBadge" class="new-badge">0 baru</span>
+    </div>
+  </div>
+
+  <!-- ══ TABS ══ -->
+  <div class="tabs">
+    <div class="tab active" data-tab="dashboard">
+      <span class="tab-icon">🏠</span>Beranda
+    </div>
+    <div class="tab" data-tab="sellers">
+      <span class="tab-icon">👥</span>Penjual
+    </div>
+    <div class="tab" data-tab="groups">
+      <span class="tab-icon">🏘️</span>Grup
+    </div>
+    <div class="tab" data-tab="settings">
+      <span class="tab-icon">⚙️</span>Setting
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div class="scroll-area">
+      <div class="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num blue" id="statTotal">0</div>
+            <div class="stat-label">Total Penjual</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num green" id="statToday">0</div>
+            <div class="stat-label">Hari Ini</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num yellow" id="statGroups">0</div>
+            <div class="stat-label">Grup Aktif</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num red" id="statPending">0</div>
+            <div class="stat-label">Belum Dihubungi</div>
+          </div>
+        </div>
+
+        <div class="monitor-status">
+          <div class="monitor-dot"></div>
+          <div class="monitor-info">
+            <strong>Extension Aktif</strong>
+            <p id="monitorDesc">Memantau 0 grup di Facebook</p>
+          </div>
+        </div>
+
+        <button class="btn-test" id="testScanBtn">🔍 Uji Sekarang — Test Deteksi di Tab Aktif</button>
+        <div class="test-result" id="testResult" style="display:none"></div>
+
+        <div class="tip-box">
+          <strong>💡 Tips:</strong> Buka setiap grup FB di tab terpisah agar extension bisa mendeteksi post baru. Grup yang sudah terbuka akan muncul otomatis di tab <strong>Grup</strong>.
+        </div>
+
+        <button class="btn-danger-full" id="clearAllBtn">🗑️ Hapus Semua Data Penjual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SELLERS ══ -->
+  <div class="tab-content" id="tab-sellers">
+    <div class="toolbar">
+      <input class="search-input" id="searchInput" placeholder="🔍 Cari nama, pesan, grup..." />
+      <select class="select-filter" id="groupFilter">
+        <option value="">Semua Grup</option>
+      </select>
+    </div>
+    <div class="filter-pills">
+      <div class="pill active" data-filter="all">Semua</div>
+      <div class="pill" data-filter="pending">Belum Dihubungi</div>
+      <div class="pill" data-filter="contacted">Sudah Dihubungi</div>
+    </div>
+    <div class="scroll-area" id="sellersList"></div>
+  </div>
+
+  <!-- ══ GROUPS ══ -->
+  <div class="tab-content" id="tab-groups">
+    <div class="group-add-area">
+      <input class="field-input" id="groupUrlInput" placeholder="Paste URL grup FB untuk ditambahkan..." style="flex:1; margin:0;" />
+      <button class="btn-sm" id="addGroupBtn" style="color:var(--blue);border-color:#2a5080;">+ Tambah</button>
+    </div>
+    <div class="scroll-area" id="groupsList"></div>
+  </div>
+
+  <!-- ══ SETTINGS ══ -->
+  <div class="tab-content" id="tab-settings">
+    <div class="scroll-area">
+      <div class="settings-body">
+        <div id="saveAlert" class="alert"></div>
+
+        <div class="field-block">
+          <label class="field-label">Telegram Bot Token</label>
+          <input class="field-input" id="telegramToken" type="text" placeholder="1234567890:ABCdef..." autocomplete="off" />
+          <div class="field-hint">Buat bot di <a href="https://t.me/BotFather" target="_blank">@BotFather</a> → /newbot → salin token.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Telegram Chat ID (milik kamu)</label>
+          <input class="field-input" id="telegramChatId" type="text" placeholder="123456789" autocomplete="off" />
+          <div class="field-hint">Cari <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a> di Telegram → kirim pesan → salin "Your user ID".</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Keyword yang Dipantau</label>
+          <div class="kw-row">
+            <input class="field-input" id="kwInput" type="text" placeholder="Ketik keyword lalu Enter..." />
+            <button class="btn-add-kw" id="addKwBtn">+ Tambah</button>
+          </div>
+          <div class="kw-cloud" id="kwCloud"></div>
+          <div class="kw-foot">
+            <span class="kw-count" id="kwCount">0 keyword aktif</span>
+            <button class="btn-reset" id="resetKwBtn">↺ Reset default</button>
+          </div>
+        </div>
+
+        <button class="btn-save" id="saveBtn">💾 Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

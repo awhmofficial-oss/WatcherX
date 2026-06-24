@@ -1,0 +1,333 @@
+{
+  "extensionName": {
+    "message": "Groups Watcher",
+    "description": "The display name of the extension."
+  },
+  "extensionDescription": {
+    "message": "Auto-scan FB groups & forward keyword-matching posts to Discord.",
+    "description": "Description shown in the Chrome Web Store and extensions page."
+  },
+
+  "uiSettings": {
+    "message": "Settings",
+    "description": "Label for the main settings panel."
+  },
+  "uiKeywords": {
+    "message": "Keywords",
+    "description": "Label for the keywords configuration section."
+  },
+  "uiGroups": {
+    "message": "Groups",
+    "description": "Label for the monitored groups list."
+  },
+  "uiLogs": {
+    "message": "Logs",
+    "description": "Label for the activity logs panel."
+  },
+  "uiDashboard": {
+    "message": "Dashboard",
+    "description": "Label for the main dashboard view."
+  },
+  "uiSave": {
+    "message": "Save",
+    "description": "Label for save buttons."
+  },
+  "uiCancel": {
+    "message": "Cancel",
+    "description": "Label for cancel buttons."
+  },
+  "uiTest": {
+    "message": "Test",
+    "description": "Label for test/verify action buttons."
+  },
+  "uiConnect": {
+    "message": "Connect",
+    "description": "Label for the connect action button."
+  },
+  "uiDisconnect": {
+    "message": "Disconnect",
+    "description": "Label for the disconnect action button."
+  },
+  "uiAdd": {
+    "message": "Add",
+    "description": "Label for add buttons."
+  },
+  "uiRemove": {
+    "message": "Remove",
+    "description": "Label for remove buttons."
+  },
+  "uiEdit": {
+    "message": "Edit",
+    "description": "Label for edit buttons."
+  },
+  "uiClear": {
+    "message": "Clear",
+    "description": "Label for clear action buttons."
+  },
+  "uiExport": {
+    "message": "Export",
+    "description": "Label for export action buttons."
+  },
+  "uiImport": {
+    "message": "Import",
+    "description": "Label for import action buttons."
+  },
+  "uiEnable": {
+    "message": "Enable",
+    "description": "Label for enable toggle."
+  },
+  "uiDisable": {
+    "message": "Disable",
+    "description": "Label for disable toggle."
+  },
+  "uiRefresh": {
+    "message": "Refresh",
+    "description": "Label for refresh buttons."
+  },
+  "uiClose": {
+    "message": "Close",
+    "description": "Label for close buttons."
+  },
+  "uiWebhookUrl": {
+    "message": "Discord Webhook URL",
+    "description": "Label for the Discord webhook URL input field."
+  },
+  "uiKeywordMode": {
+    "message": "Keyword Mode",
+    "description": "Label for the keyword matching mode selector."
+  },
+  "uiUseRegex": {
+    "message": "Use Regular Expressions",
+    "description": "Label for the regex toggle."
+  },
+  "uiWholeWord": {
+    "message": "Whole Word Match",
+    "description": "Label for the whole word matching toggle."
+  },
+  "uiExcludeKeywords": {
+    "message": "Exclude Keywords",
+    "description": "Label for the excluded keywords input."
+  },
+  "uiMonitorAll": {
+    "message": "Monitor All Groups",
+    "description": "Label for the monitor all groups toggle."
+  },
+  "uiBatchMode": {
+    "message": "Batch Mode",
+    "description": "Label for the batch delivery mode selector."
+  },
+  "uiCooldown": {
+    "message": "Cooldown (seconds)",
+    "description": "Label for the rate-limit cooldown setting."
+  },
+  "uiBatterySaver": {
+    "message": "Battery Saver",
+    "description": "Label for the battery saver toggle."
+  },
+  "uiAuthorWhitelist": {
+    "message": "Author Whitelist",
+    "description": "Label for the author whitelist input."
+  },
+  "uiAuthorBlacklist": {
+    "message": "Author Blacklist",
+    "description": "Label for the author blacklist input."
+  },
+
+  "statusScanning": {
+    "message": "Scanning…",
+    "description": "Status message displayed while the extension is actively scanning groups."
+  },
+  "statusPaused": {
+    "message": "Paused",
+    "description": "Status message displayed when scanning is paused."
+  },
+  "statusConnected": {
+    "message": "Connected",
+    "description": "Status message displayed when the webhook is connected and verified."
+  },
+  "statusDisconnected": {
+    "message": "Disconnected",
+    "description": "Status message displayed when the webhook is not connected."
+  },
+  "statusError": {
+    "message": "Error",
+    "description": "Generic error status message."
+  },
+  "statusRateLimited": {
+    "message": "Rate Limited — retrying in $1s",
+    "description": "Status message when Discord rate-limits the webhook.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "statusSending": {
+    "message": "Sending…",
+    "description": "Status message displayed while a post is being forwarded."
+  },
+  "statusSaved": {
+    "message": "Settings saved",
+    "description": "Confirmation message after settings are saved."
+  },
+  "statusTestSuccess": {
+    "message": "Test message sent successfully!",
+    "description": "Success message after a test webhook fires."
+  },
+  "statusTestFail": {
+    "message": "Test message failed: $1",
+    "description": "Failure message after a test webhook fires.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "404 Not Found"
+      }
+    }
+  },
+  "statusNoKeywords": {
+    "message": "No keywords configured",
+    "description": "Warning when no keywords are set."
+  },
+  "statusNoWebhook": {
+    "message": "No webhook URL configured",
+    "description": "Warning when no webhook URL is set."
+  },
+  "statusPostForwarded": {
+    "message": "Post forwarded to Discord",
+    "description": "Status message when a matching post is sent."
+  },
+  "statusDuplicate": {
+    "message": "Duplicate post skipped",
+    "description": "Status message when a duplicate post is detected."
+  },
+  "statusBatchQueued": {
+    "message": "$1 posts queued for batch delivery",
+    "description": "Status message showing how many posts are in the batch queue.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+
+  "onboardingWelcome": {
+    "message": "Welcome to Groups Watcher!",
+    "description": "Welcome title shown during onboarding."
+  },
+  "onboardingWelcomeDesc": {
+    "message": "Let's get you set up in a few quick steps. You'll be monitoring Facebook groups and forwarding posts to Discord in no time.",
+    "description": "Welcome description paragraph during onboarding."
+  },
+  "onboardingStep1Title": {
+    "message": "Step 1: Discord Webhook",
+    "description": "Title for onboarding step 1."
+  },
+  "onboardingStep1Desc": {
+    "message": "Paste your Discord webhook URL below. You can find this in your Discord server's channel settings under Integrations → Webhooks.",
+    "description": "Description for onboarding step 1."
+  },
+  "onboardingStep2Title": {
+    "message": "Step 2: Add Keywords",
+    "description": "Title for onboarding step 2."
+  },
+  "onboardingStep2Desc": {
+    "message": "Enter the keywords you'd like to watch for. Posts containing any of these keywords will be forwarded to your Discord channel.",
+    "description": "Description for onboarding step 2."
+  },
+  "onboardingStep3Title": {
+    "message": "Step 3: Select Groups",
+    "description": "Title for onboarding step 3."
+  },
+  "onboardingStep3Desc": {
+    "message": "Choose which Facebook groups to monitor, or enable 'Monitor All' to watch every group you visit.",
+    "description": "Description for onboarding step 3."
+  },
+  "onboardingStep4Title": {
+    "message": "Step 4: You're All Set!",
+    "description": "Title for onboarding step 4 (completion)."
+  },
+  "onboardingStep4Desc": {
+    "message": "Groups Watcher is now configured and ready to go. Visit any Facebook group to start scanning. You can adjust settings anytime from the extension popup.",
+    "description": "Description for onboarding step 4."
+  },
+  "onboardingNext": {
+    "message": "Next",
+    "description": "Label for the next button in onboarding."
+  },
+  "onboardingBack": {
+    "message": "Back",
+    "description": "Label for the back button in onboarding."
+  },
+  "onboardingFinish": {
+    "message": "Finish Setup",
+    "description": "Label for the finish button in onboarding."
+  },
+  "onboardingSkip": {
+    "message": "Skip for now",
+    "description": "Label for the skip button in onboarding."
+  },
+
+  "errorInvalidWebhook": {
+    "message": "Invalid webhook URL. Must be a Discord webhook URL.",
+    "description": "Error shown when the webhook URL format is wrong."
+  },
+  "errorInvalidRegex": {
+    "message": "Invalid regular expression: $1",
+    "description": "Error shown when a regex keyword is invalid.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "/[unclosed/"
+      }
+    }
+  },
+  "errorStorageFull": {
+    "message": "Storage limit reached. Please clear logs or history.",
+    "description": "Error shown when chrome.storage.local quota is exceeded."
+  },
+  "errorNetworkFailed": {
+    "message": "Network request failed. Please check your connection.",
+    "description": "Error shown on network failures."
+  },
+
+  "logForwarded": {
+    "message": "Forwarded: \"$1\" from $2",
+    "description": "Log entry when a post is forwarded.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "Great sale today!"
+      },
+      "2": {
+        "content": "$2",
+        "example": "Buy & Sell Group"
+      }
+    }
+  },
+  "logDuplicateSkipped": {
+    "message": "Duplicate skipped: \"$1\"",
+    "description": "Log entry when a duplicate post is skipped.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "Great sale today!"
+      }
+    }
+  },
+  "logKeywordMatch": {
+    "message": "Keyword match: $1 in \"$2\"",
+    "description": "Log entry when a keyword is matched.",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "sale"
+      },
+      "2": {
+        "content": "$2",
+        "example": "Great sale today!"
+      }
+    }
+  }
+}

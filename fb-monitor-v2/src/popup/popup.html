@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groups Watcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <img src="../icons/icon-32.png" alt="" class="header-icon">
+      <h1>Groups Watcher</h1>
+    </div>
+    <div class="header-right">
+      <span id="scanning-status" class="status-indicator status-active">
+        <span class="status-dot"></span>
+        <span class="status-text">Scanning</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav id="tab-nav">
+    <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="keywords">🔑 Keywords</button>
+    <button class="tab-btn" data-tab="groups">👥 Groups</button>
+    <button class="tab-btn" data-tab="logs">📋 Logs</button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+  </nav>
+
+  <!-- Tab Panels -->
+  <main id="tab-content">
+    <!-- Dashboard Tab -->
+    <section id="panel-dashboard" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Matches</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today's Matches</div>
+          <div class="stat-value" id="stat-today">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Groups</div>
+          <div class="stat-value" id="stat-groups">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Queue Size</div>
+          <div class="stat-value" id="stat-queue">0</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <button id="btn-test-scan" class="btn btn-primary">🔍 Test Scan</button>
+        <button id="btn-quick-toggle" class="btn btn-secondary">⏸ Pause</button>
+      </div>
+      <div id="dashboard-alerts"></div>
+    </section>
+
+    <!-- Keywords Tab -->
+    <section id="panel-keywords" class="tab-panel">
+      <div id="keyword-input-container"></div>
+    </section>
+
+    <!-- Groups Tab -->
+    <section id="panel-groups" class="tab-panel">
+      <div id="group-picker-container"></div>
+    </section>
+
+    <!-- Logs Tab -->
+    <section id="panel-logs" class="tab-panel">
+      <div class="panel-toolbar">
+        <input type="text" id="log-search" placeholder="Search logs..." class="input-field input-sm">
+        <button id="btn-clear-logs" class="btn btn-danger btn-sm">Clear</button>
+      </div>
+      <div id="log-list" class="scrollable-list"></div>
+      <div id="log-empty" class="empty-state">
+        <span class="empty-icon">📋</span>
+        <p>No log entries yet</p>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="panel-settings" class="tab-panel">
+      <!-- Discord section -->
+      <div id="oauth-button-container"></div>
+      
+      <!-- Throttle section -->
+      <div class="settings-section">
+        <h3 class="section-header">⏱ Throttle Mode</h3>
+        <div class="radio-toggle-group" id="throttle-mode">
+          <label class="radio-toggle">
+            <input type="radio" name="batchMode" value="realtime" checked>
+            <span>Real-time</span>
+          </label>
+          <label class="radio-toggle">
+            <input type="radio" name="batchMode" value="timer">
+            <span>Batch</span>
+          </label>
+          <label class="radio-toggle">
+            <input type="radio" name="batchMode" value="cooldown">
+            <span>Cool-down</span>
+          </label>
+        </div>
+        <div id="throttle-config" class="settings-sub mt-3">
+          <div class="setting-row">
+            <span class="input-label" style="margin:0;">Interval (minutes)</span>
+            <input type="number" id="throttle-interval" class="input-field input-sm" style="width:80px" min="1" value="15">
+          </div>
+        </div>
+      </div>
+
+      <!-- Battery saver -->
+      <div class="settings-section">
+        <div class="setting-row">
+          <span>🔋 Battery Saver</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-battery">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="text-muted" style="font-size:0.7rem; margin-top:8px;">Reduces scan frequency when device is on battery power.</p>
+      </div>
+
+      <!-- Author filters -->
+      <div class="settings-section">
+        <h3 class="section-header">👤 Author Filters</h3>
+        <label class="input-label">Whitelist (one per line)</label>
+        <textarea id="author-whitelist" class="input-field mb-3" rows="3" placeholder="Leave empty to allow all"></textarea>
+        
+        <label class="input-label">Blacklist (one per line)</label>
+        <textarea id="author-blacklist" class="input-field" rows="3" placeholder="Authors to always skip"></textarea>
+      </div>
+
+      <!-- Import/Export -->
+      <div class="settings-section">
+        <h3 class="section-header">💾 Data Management</h3>
+        <div class="btn-group">
+          <button id="btn-export-settings" class="btn btn-secondary btn-sm">Export Settings</button>
+          <button id="btn-import-settings" class="btn btn-secondary btn-sm">Import Settings</button>
+        </div>
+        <button id="btn-clear-cache" class="btn btn-danger btn-sm btn-full mt-2">🗑 Clear Cache</button>
+      </div>
+
+      <!-- Version -->
+      <div class="settings-footer">
+        <span class="text-muted">Groups Watcher v2.0.0</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden file input -->
+  <input type="file" id="file-import" accept=".json,.csv" hidden>
+
+  <!-- Scripts -->
+  <script src="components/keyword-input.js"></script>
+  <script src="components/group-picker.js"></script>
+  <script src="components/oauth-button.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

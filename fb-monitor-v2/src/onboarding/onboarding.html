@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Groups Watcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="wizard-container">
+    <!-- Progress Indicator -->
+    <div class="progress-bar">
+      <div class="step-dot active" data-step="1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-dot" data-step="3"></div>
+      <div class="step-dot" data-step="4"></div>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <section id="step-1" class="wizard-step active">
+      <div class="logo-container">
+        <img src="../icons/icon-128.png" alt="Groups Watcher Logo" class="logo">
+      </div>
+      <h1>Welcome to Groups Watcher</h1>
+      <p class="subtitle">Automate your Facebook Group monitoring and never miss a post.</p>
+      
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feature-icon">🔍</span>
+          <div class="feature-text">
+            <h3>Auto-Scan Groups</h3>
+            <p>Monitors your selected Facebook groups automatically in the background.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <div class="feature-text">
+            <h3>Smart Keyword Filter</h3>
+            <p>Advanced matching with regex, whole-word, and AND/OR/NOT logic.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🤖</span>
+          <div class="feature-text">
+            <h3>Discord Integration</h3>
+            <p>Forwards matched posts instantly to your Discord server via Webhook.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group center">
+        <button id="btn-start" class="btn btn-primary btn-large">Get Started ➔</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Discord Setup -->
+    <section id="step-2" class="wizard-step">
+      <h1>Connect Discord</h1>
+      <p class="subtitle">Where should we send the alerts?</p>
+
+      <div class="discord-card">
+        <div class="oauth-section">
+          <p>The easiest way to set up is by connecting directly to your Discord server.</p>
+          <button id="btn-oauth" class="btn btn-discord btn-large">Connect Discord</button>
+          <p id="oauth-status" class="status-message"></p>
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <div class="manual-section">
+          <p>Prefer manual setup? Paste your Webhook URL here:</p>
+          <input type="password" id="input-webhook" class="input-field" placeholder="https://discord.com/api/webhooks/...">
+          <div class="btn-row">
+            <button id="btn-test-webhook" class="btn btn-secondary">Test Webhook</button>
+            <span id="webhook-test-status" class="status-message"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group space-between">
+        <button class="btn btn-text btn-back">Back</button>
+        <button id="btn-next-2" class="btn btn-primary btn-large">Next Step ➔</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Discover Groups -->
+    <section id="step-3" class="wizard-step">
+      <h1>Discover Your Groups</h1>
+      <p class="subtitle">We'll automatically find the Facebook groups you're in.</p>
+
+      <div class="discovery-card">
+        <div class="instruction-box">
+          <p>Please open a new tab and go to <strong>facebook.com</strong> so we can scan your group list.</p>
+        </div>
+        
+        <button id="btn-discover" class="btn btn-secondary btn-full">Scan for Groups</button>
+        
+        <div id="discovery-results" class="hidden">
+          <div class="group-list-header">
+            <h3>Found <span id="group-count">0</span> groups</h3>
+            <label class="toggle-switch">
+              <span class="toggle-label">Monitor All</span>
+              <input type="checkbox" id="toggle-monitor-all" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="discovered-groups" class="scrollable-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group space-between">
+        <button class="btn btn-text btn-back">Back</button>
+        <button id="btn-next-3" class="btn btn-primary btn-large">Next Step ➔</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Keywords -->
+    <section id="step-4" class="wizard-step">
+      <h1>Set up Keywords</h1>
+      <p class="subtitle">What should we look for?</p>
+
+      <div class="keyword-card">
+        <label for="input-keywords" class="input-label">Enter keywords (comma-separated):</label>
+        <textarea id="input-keywords" class="input-field" rows="4" placeholder="sale, wts, looking for, /promo\d+/"></textarea>
+        
+        <div class="keyword-options">
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-regex">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable Regex</span>
+          </label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-whole-word">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Whole Word</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="button-group space-between">
+        <button class="btn btn-text btn-back">Back</button>
+        <button id="btn-finish" class="btn btn-success btn-large">Finish Setup ✓</button>
+      </div>
+    </section>
+
+    <!-- Success Screen -->
+    <section id="step-success" class="wizard-step">
+      <div class="success-icon">✨</div>
+      <h1>All Set!</h1>
+      <p class="subtitle">Groups Watcher is now running in the background.</p>
+      <p>You can manage everything from the extension popup.</p>
+    </section>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>
